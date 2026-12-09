@@ -1,5 +1,41 @@
 /* Hi-Hat Repeater Admin Styles */
 
+.acf-hi-hat-repeater .hi-hat-repeater-layout-heading {
+  padding: 8px 12px;
+  border: 1px solid #ccd0d4;
+  font-weight: 600;
+}
+
+.acf-hi-hat-repeater .hi-hat-repeater-item {
+  padding: 12px;
+  border: 1px solid #ccd0d4;
+  border-top: 0;
+  background: #fff;
+}
+
+.acf-hi-hat-repeater.hi-hat-layout-block .hi-hat-repeater-item,
+.acf-hi-hat-repeater.hi-hat-layout-row .hi-hat-repeater-item {
+  border-top: 1px solid #ccd0d4;
+  margin-bottom: 12px;
+}
+
+.acf-hi-hat-repeater .hi-hat-repeater-item-label {
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.acf-hi-hat-repeater.hi-hat-layout-row .hi-hat-repeater-item-content {
+  display: grid;
+  grid-template-columns: minmax(100px, 20%) minmax(0, 1fr);
+  gap: 12px;
+}
+
+@media screen and (max-width: 640px) {
+  .acf-hi-hat-repeater.hi-hat-layout-row .hi-hat-repeater-item-content {
+    display: block;
+  }
+}
+
 .hi-hat-repeater-drag-handle {
   cursor: move;
   margin-bottom: 8px !important;

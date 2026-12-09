@@ -220,7 +220,7 @@ if (!function_exists('hi_hat_repeater_enqueue_admin_styles')) {
             'hi-hat-repeater-admin',
             HI_HAT_REPEATER_URL . 'css/hi-hat-repeater-admin.css',
             array(),
-            '1.0.1'
+            '1.0.2'
         );
         wp_enqueue_script(
             'hi-hat-repeater-admin',

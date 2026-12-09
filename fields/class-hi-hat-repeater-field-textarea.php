@@ -16,6 +16,7 @@ class Hi_Hat_Repeater_Field_Textarea extends Hi_Hat_Repeater_Field_Base
 		$this->category = 'content';
 		$this->defaults = array(
 			'sub_fields' => array(),
+			'layout' => 'table',
 		);
 		parent::__construct();
 	}
@@ -31,13 +32,18 @@ class Hi_Hat_Repeater_Field_Textarea extends Hi_Hat_Repeater_Field_Base
 		if (empty($values)) {
 			$values = array('');
 		}
+		$layout = $this->get_layout($field);
 ?>
-		<div class="acf-hi-hat-repeater" data-name="<?php echo esc_attr($field['name']); ?>" data-field-type="textarea">
+		<div class="acf-hi-hat-repeater hi-hat-layout-<?php echo esc_attr($layout); ?>" data-name="<?php echo esc_attr($field['name']); ?>" data-field-type="textarea">
+			<?php $this->render_layout_heading($layout); ?>
 			<div class="hi-hat-repeater-items-wrap">
 				<?php foreach ($values as $i => $value) : ?>
 					<div class="hi-hat-repeater-item">
 						<span class="hi-hat-repeater-drag-handle button" title="<?php esc_attr_e('Drag to reorder', 'hi-hat-repeater'); ?>"><span class="dashicons dashicons-menu" aria-hidden="true"></span> <?php esc_html_e('Drag to reorder', 'hi-hat-repeater'); ?></span>
+						<div class="hi-hat-repeater-item-content">
+						<?php $this->render_item_label($layout); ?>
 						<?php $this->render_textarea_item($field, $value, $i); ?>
+						</div>
 						<a href="#" class="hi-hat-repeater-remove-button button button-small" style="margin:14px 0"><?php esc_html_e('Remove', 'hi-hat-repeater'); ?></a>
 					</div>
 				<?php endforeach; ?>

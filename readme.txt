@@ -20,6 +20,7 @@ Hi-hat Repeater adds custom repeater-style fields to Advanced Custom Fields (ACF
 * Group repeater for rows with configurable sub-fields.
 
 Drag the handle on an item or group row to reorder it, then save the post.
+Repeater fields support Table, Block, and Row layouts in the editor.
 
 WPGraphQL ACF integration is available for supported field types.
 

@@ -46,6 +46,8 @@ if (!class_exists('Hi_Hat_Repeater_Field_Group_Table')) :
             $rendered_fields[$field_key] = true;
 
             $sub_fields = $field['sub_fields'];
+            $layout = isset($field['layout']) && in_array($field['layout'], array('table', 'block', 'row'), true) ? $field['layout'] : 'table';
+            $field['layout'] = $layout;
             $show_order = true;
             $show_add = true;
             $show_remove = true;
@@ -85,6 +87,7 @@ if (!class_exists('Hi_Hat_Repeater_Field_Group_Table')) :
             <div <?php acf_esc_attr_e($div); ?>>
                 <p><?php esc_html_e('Drag row numbers to reorder.', 'hi-hat-repeater'); ?></p>
                 <table class="acf-table">
+                    <?php if ($layout === 'table'): ?>
                     <thead>
                         <tr>
                             <?php if ($show_order): ?>
@@ -117,6 +120,7 @@ if (!class_exists('Hi_Hat_Repeater_Field_Group_Table')) :
                             <?php endif; ?>
                         </tr>
                     </thead>
+                    <?php endif; ?>
                     <tbody>
                         <?php if (!empty($value)): ?>
                             <?php foreach ($value as $i => $row): ?>
@@ -153,6 +157,18 @@ if (!class_exists('Hi_Hat_Repeater_Field_Group_Table')) :
                     </td>
                 <?php endif; ?>
 
+                <?php if ($field['layout'] !== 'table'): ?>
+                    <td class="hi-hat-repeater-group-fields">
+                        <div class="acf-fields <?php echo $field['layout'] === 'row' ? '-left' : '-top'; ?>">
+                            <?php foreach ($sub_fields as $sub_field):
+                                $sub_field_key = $sub_field['key'];
+                                $sub_field['value'] = isset($row[$sub_field_key]) ? $row[$sub_field_key] : '';
+                                $sub_field['prefix'] = $field['name'] . '[' . $i . ']';
+                                acf_render_field_wrap($sub_field);
+                            endforeach; ?>
+                        </div>
+                    </td>
+                <?php else: ?>
                 <?php foreach ($sub_fields as $sub_field): ?>
                     <?php
                     $sub_field_key = $sub_field['key'];
@@ -163,6 +179,7 @@ if (!class_exists('Hi_Hat_Repeater_Field_Group_Table')) :
                         <?php acf_render_field($sub_field); ?>
                     </td>
                 <?php endforeach; ?>
+                <?php endif; ?>
 
                 <?php if ($show_remove): ?>
                     <td class="acf-row-handle remove">

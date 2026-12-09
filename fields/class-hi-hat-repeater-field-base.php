@@ -74,6 +74,32 @@ abstract class Hi_Hat_Repeater_Field_Base extends acf_field {
 	 * @param array $field The field settings.
 	 */
 	public function render_field_settings( $field ) {
-		// No settings needed for base field types.
+		acf_render_field_setting( $field, array(
+			'label'   => __( 'Layout', 'hi-hat-repeater' ),
+			'type'    => 'radio',
+			'name'    => 'layout',
+			'layout'  => 'horizontal',
+			'choices' => array(
+				'table' => __( 'Table', 'hi-hat-repeater' ),
+				'block' => __( 'Block', 'hi-hat-repeater' ),
+				'row'   => __( 'Row', 'hi-hat-repeater' ),
+			),
+		) );
+	}
+
+	protected function get_layout( $field ) {
+		return isset( $field['layout'] ) && in_array( $field['layout'], array( 'table', 'block', 'row' ), true ) ? $field['layout'] : 'table';
+	}
+
+	protected function render_layout_heading( $layout ) {
+		if ( 'table' === $layout ) {
+			echo '<div class="hi-hat-repeater-layout-heading">' . esc_html__( 'Item', 'hi-hat-repeater' ) . '</div>';
+		}
+	}
+
+	protected function render_item_label( $layout ) {
+		if ( 'table' !== $layout ) {
+			echo '<div class="hi-hat-repeater-item-label">' . esc_html__( 'Item', 'hi-hat-repeater' ) . '</div>';
+		}
 	}
 }
