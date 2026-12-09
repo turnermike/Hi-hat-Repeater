@@ -19,8 +19,12 @@ Hi-hat Repeater adds custom repeater-style fields to Advanced Custom Fields (ACF
 * WYSIWYG repeater for rich-text content.
 * Group repeater for rows with configurable sub-fields.
 
-Drag the handle on an item or group row to reorder it, then save the post.
-Repeater fields support Table, Block, and Row layouts in the editor.
+Choose Table, Block, or Row in a repeater field's Layout setting. Table uses
+shared headings, Block places labels above inputs, and Row places labels beside
+inputs. These options change the editor layout, not the format of saved values.
+
+On a post or page, drag an item's "Drag to reorder" handle or a group row's
+number to change the order. Save the post or page to keep the new order.
 
 WPGraphQL ACF integration is available for supported field types.
 
@@ -43,11 +47,19 @@ Hi-hat Repeater does not add a separate WordPress admin settings page. After act
 
 Textarea, image, WYSIWYG, and group repeater fields.
 
+= How do I change the layout or order? =
+
+Select Table, Block, or Row in the field's ACF Layout setting and save the field group. In the post editor, drag an item's handle or a group row number to reorder it, then save the post.
+
 = Is WPGraphQL required? =
 
 No. WPGraphQL ACF integration is optional.
 
 == Changelog ==
+
+= Unreleased =
+* Added Table, Block, and Row layouts for all repeater field types.
+* Added drag-and-drop ordering for items and group rows.
 
 = 1.3.0 =
 * Added the WYSIWYG repeater field.

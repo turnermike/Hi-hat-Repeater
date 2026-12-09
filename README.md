@@ -14,6 +14,8 @@ installation instructions, and release notes are maintained in [readme.txt](./re
 - **Image Repeater**: Stores an ordered list of media items
 - **WYSIWYG Repeater**: Stores an ordered list of rich-text entries
 - **Group Repeater**: Repeater-like field with configurable sub-fields
+- **Layout Options**: Choose Table, Block, or Row for any repeater field
+- **Drag Reordering**: Change the order of items and group rows in the editor
 - **WPGraphQL ACF Integration**: Registers GraphQL fields for textarea, image, and group types
 - **Field Group Support**: Works within ACF field groups
 - **WordPress Standards**: Follows WordPress coding standards and best practices
@@ -78,13 +80,21 @@ a field in an ACF field group.
   - **Hi-hat Repeater - Image** for media items
   - **Hi-hat Repeater - WYSIWYG** for rich-text entries
   - **Hi-hat Repeater - Group** for repeater rows with sub-fields
-3. Save the field group
+3. Choose a **Layout**, then save the field group
 
-Use the drag handle on a repeater item or group row to change its order, then
-save the post to persist the new order.
+### Layouts and Reordering
 
-Choose Table, Block, or Row in a repeater field's Layout setting to control
-how items or group sub-fields appear in the editor.
+Each repeater offers three layouts in its ACF field settings:
+
+- **Table**: Displays items as rows with a shared heading; group sub-fields
+  appear in columns.
+- **Block**: Displays each item or group row as a block with labels above the
+  inputs.
+- **Row**: Displays each item or group row with labels beside the inputs.
+
+Layouts change the editing interface, not the format of saved values. On a
+post or page, drag an item's **Drag to reorder** handle, or a group row's
+number, to change the order. Save the post or page to persist the new order.
 
 ### In Templates
 
@@ -227,6 +237,8 @@ plugin file, field classes, CSS, JavaScript, [readme.txt](./readme.txt), and
 Install the ZIP on a test WordPress site, run Plugin Check on that installation,
 and verify adding, removing, saving, and reloading each field type. Check both
 ACF-present and ACF-missing behavior and compatibility with native ACF repeaters.
+For each layout, check drag reordering and saved order; also verify WYSIWYG
+content and the Visual and Code tabs after moving an item.
 
 ### 3. Tag and publish
 
@@ -263,6 +275,10 @@ tested ZIP separately for initial review, and follow WordPress.org's SVN release
 process once the plugin is approved.
 
 ## Changelog
+
+### Unreleased
+- Added Table, Block, and Row layouts for all repeater field types.
+- Added drag-and-drop ordering for items and group rows.
 
 ### 1.3.0
 - Added WYSIWYG repeater fields and improved editor lifecycle handling.
