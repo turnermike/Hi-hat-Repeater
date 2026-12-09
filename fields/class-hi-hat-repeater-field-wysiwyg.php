@@ -42,6 +42,7 @@ class Hi_Hat_Repeater_Field_Wysiwyg extends Hi_Hat_Repeater_Field_Base
 			<div class="hi-hat-repeater-items-wrap">
 				<?php foreach ($values as $i => $value) : ?>
 					<div class="hi-hat-repeater-item" style="margin-bottom: 20px;">
+						<span class="hi-hat-repeater-drag-handle button" title="<?php esc_attr_e('Drag to reorder', 'hi-hat-repeater'); ?>"><span class="dashicons dashicons-menu" aria-hidden="true"></span> <?php esc_html_e('Drag to reorder', 'hi-hat-repeater'); ?></span>
 						<?php $this->render_wysiwyg_item($field, $value, $i); ?>
 						<a href="#" class="hi-hat-repeater-remove-button button button-small" style="margin:14px 0"><?php esc_html_e('Remove', 'hi-hat-repeater'); ?></a>
 					</div>

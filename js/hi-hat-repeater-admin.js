@@ -2,8 +2,8 @@
   var editorInstanceCount = 0;
 
   function updateGroupRowOrder($repeater) {
-    $repeater.find('tbody tr.acf-row').not('.acf-clone').each(function (index) {
-      $(this).find('.acf-row-handle.order span').text(index + 1);
+    $repeater.children('table').children('tbody').children('tr.acf-row').not('.acf-clone').each(function (index) {
+      $(this).children('.acf-row-handle.order').children('span').text(index + 1);
     });
   }
 
@@ -13,53 +13,8 @@
       return;
     }
 
-    var rowCount = $repeater.find('tbody tr.acf-row').not('.acf-clone').length;
+    var rowCount = $repeater.children('table').children('tbody').children('tr.acf-row').not('.acf-clone').length;
     $countInput.val(rowCount);
-  }
-
-  function reindexRows($repeater) {
-    var fieldName = $repeater.data('field-name') || $repeater.find('tbody tr.acf-row').first().find('input, textarea, select').first().attr('name');
-
-    if (fieldName) {
-      // Extract base field name (everything before the first [)
-      var baseFieldName = fieldName.split('[')[0];
-
-      $repeater.find('tbody tr.acf-row').not('.acf-clone').each(function (newIndex) {
-        var $row = $(this);
-        $row.attr('data-id', newIndex);
-
-        // Update all input names and IDs in this row
-        $row.find('input, textarea, select').each(function () {
-          var $field = $(this);
-          var name = $field.attr('name');
-          var id = $field.attr('id');
-
-          if (name) {
-            // Replace the row index in the name: field_name[oldIndex] -> field_name[newIndex]
-            var newName = name.replace(/\[(\d+)\]/, '[' + newIndex + ']');
-            $field.attr('name', newName);
-          }
-
-          if (id) {
-            // Replace the row index in the ID
-            var newId = id.replace(/-row-\d+-/, '-row-' + newIndex + '-');
-            newId = newId.replace(/-(\d+)-field_/, '-' + newIndex + '-field_');
-            $field.attr('id', newId);
-          }
-        });
-
-        // Update labels
-        $row.find('label').each(function () {
-          var $label = $(this);
-          var forAttr = $label.attr('for');
-          if (forAttr) {
-            var newFor = forAttr.replace(/-row-\d+-/, '-row-' + newIndex + '-');
-            newFor = newFor.replace(/-(\d+)-field_/, '-' + newIndex + '-field_');
-            $label.attr('for', newFor);
-          }
-        });
-      });
-    }
   }
 
   function getRowTemplate($repeater) {
@@ -69,13 +24,13 @@
     }
 
     var template = '';
-    var $script = $repeater.find('script.acf-clone').first();
+    var $script = $repeater.children('script.acf-clone').first();
     if ($script.length) {
       template = $script.html();
     }
 
     if (!template) {
-      var $cloneRow = $repeater.find('tbody tr.acf-row.acf-clone').first();
+      var $cloneRow = $repeater.children('table').children('tbody').children('tr.acf-row.acf-clone').first();
       if ($cloneRow.length) {
         template = $cloneRow.prop('outerHTML');
       }
@@ -89,14 +44,18 @@
   }
 
   function addGroupRow($repeater) {
-    var $tbody = $repeater.find('tbody');
+    var $tbody = $repeater.children('table').children('tbody');
     var template = getRowTemplate($repeater);
 
     if (!template) {
       return;
     }
 
-    var index = $tbody.find('tr.acf-row').not('.acf-clone').length;
+    // Keep existing row keys stable; PHP saves rows in submitted DOM order.
+    var index = 0;
+    $tbody.children('tr.acf-row').not('.acf-clone').each(function () {
+      index = Math.max(index, Number($(this).attr('data-id')) + 1);
+    });
     var html = template.replace(/acfcloneindex/g, index);
     var $row = $(html);
 
@@ -149,8 +108,8 @@
   }
 
   function reindexWysiwygItems($repeater) {
-    var fieldName = $repeater.data('name');
-    $repeater.find('.hi-hat-repeater-item').each(function (index) {
+    var fieldName = $repeater.attr('data-name');
+    $repeater.children('.hi-hat-repeater-items-wrap').children('.hi-hat-repeater-item').each(function (index) {
       $(this).find('.wp-editor-area').attr('name', fieldName + '[' + index + ']');
     });
   }
@@ -160,7 +119,7 @@
     var editorId = $textarea.attr('id');
     var settings = getWysiwygEditorSettings($repeater, editorId);
     var newEditorId = editorId + '_repeat_' + editorInstanceCount++;
-    var newName = $repeater.data('name') + '[' + index + ']';
+    var newName = $repeater.attr('data-name') + '[' + index + ']';
     var $newTextarea = $textarea.clone(false, false)
       .attr({
         id: newEditorId,
@@ -204,6 +163,96 @@
     }
   }
 
+  function suspendWysiwygEditors($item) {
+    var editors = [];
+    $item.find('.acf-hi-hat-repeater[data-field-type="wysiwyg"] .wp-editor-area').add(
+      $item.closest('.acf-hi-hat-repeater[data-field-type="wysiwyg"]').length
+        ? $item.find('.wp-editor-area')
+        : $()
+    ).each(function () {
+      var editor = window.tinymce && window.tinymce.get(this.id);
+      if (!editor) {
+        return;
+      }
+
+      var hidden = editor.isHidden();
+      if (!hidden) {
+        editor.save();
+      }
+      var content = this.value;
+      editors.push({ id: this.id, settings: editor.settings, hidden: hidden });
+      editor.remove();
+      this.value = content;
+    });
+    return editors;
+  }
+
+  function restoreWysiwygEditors(editors) {
+    editors.forEach(function (editor) {
+      // WordPress uses this configuration when switching from Code to Visual.
+      window.tinyMCEPreInit.mceInit[editor.id] = editor.settings;
+      if (!editor.hidden) {
+        window.tinymce.init(editor.settings);
+      }
+    });
+  }
+
+  function initializeSortables($context) {
+    $context.find('.acf-hi-hat-repeater').addBack('.acf-hi-hat-repeater').each(function () {
+      var $repeater = $(this);
+      var $wrap = $repeater.children('.hi-hat-repeater-items-wrap');
+      if (!$wrap.length || $wrap.hasClass('ui-sortable') || $repeater.closest('.acf-clone').length) {
+        return;
+      }
+      $wrap.sortable({
+        items: '> .hi-hat-repeater-item',
+        handle: '.hi-hat-repeater-drag-handle',
+        placeholder: 'hi-hat-repeater-sort-placeholder',
+        forcePlaceholderSize: true,
+        start: function (event, ui) {
+          ui.item.data('hiHatSuspendedEditors', suspendWysiwygEditors(ui.item));
+        },
+        stop: function (event, ui) {
+          if ($repeater.attr('data-field-type') === 'wysiwyg') {
+            reindexWysiwygItems($repeater);
+          }
+          restoreWysiwygEditors(ui.item.data('hiHatSuspendedEditors'));
+          ui.item.removeData('hiHatSuspendedEditors');
+        },
+      });
+    });
+
+    $context.find('.hi-hat-repeater-group').addBack('.hi-hat-repeater-group').each(function () {
+      var $repeater = $(this);
+      var $tbody = $repeater.children('table').children('tbody');
+      if (!$tbody.length || $tbody.hasClass('ui-sortable') || $repeater.closest('.acf-clone').length) {
+        return;
+      }
+      $tbody.sortable({
+        items: '> tr.acf-row:not(.acf-clone)',
+        handle: '> .acf-row-handle.order',
+        placeholder: 'hi-hat-repeater-sort-placeholder',
+        forcePlaceholderSize: true,
+        start: function (event, ui) {
+          ui.item.data('hiHatSuspendedEditors', suspendWysiwygEditors(ui.item));
+        },
+        stop: function (event, ui) {
+          updateGroupRowOrder($repeater);
+          restoreWysiwygEditors(ui.item.data('hiHatSuspendedEditors'));
+          ui.item.removeData('hiHatSuspendedEditors');
+        },
+      });
+    });
+  }
+
+  $(function () {
+    initializeSortables($(document));
+  });
+
+  if (window.acf && typeof acf.addAction === 'function') {
+    acf.addAction('append', initializeSortables);
+  }
+
   function getMediaFrame() {
     return wp.media({
       title: 'Select Image',
@@ -230,17 +279,14 @@
     e.stopPropagation();
     var $repeater = $(this).closest('.acf-repeater');
     var $row = $(this).closest('tr');
-    var $tbody = $repeater.find('tbody');
+    var $tbody = $repeater.children('table').children('tbody');
 
     $row.remove();
 
-    if ($tbody.find('tr.acf-row').not('.acf-clone').length === 0) {
+    if ($tbody.children('tr.acf-row').not('.acf-clone').length === 0) {
       $repeater.addClass('-empty');
       // Add a fresh empty row when all rows are deleted
       addGroupRow($repeater);
-    } else {
-      // Re-index all remaining rows so they're sequential (0, 1, 2...)
-      reindexRows($repeater);
     }
 
     updateGroupRowOrder($repeater);

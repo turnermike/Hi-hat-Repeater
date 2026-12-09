@@ -80,6 +80,9 @@ a field in an ACF field group.
   - **Hi-hat Repeater - Group** for repeater rows with sub-fields
 3. Save the field group
 
+Use the drag handle on a repeater item or group row to change its order, then
+save the post to persist the new order.
+
 ### In Templates
 
 Textarea fields return an array of strings. Image fields return an array of attachment IDs (or GraphQL media objects when using WPGraphQL). Group fields return an array of rows with sub-field values.

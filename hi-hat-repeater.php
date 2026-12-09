@@ -220,13 +220,13 @@ if (!function_exists('hi_hat_repeater_enqueue_admin_styles')) {
             'hi-hat-repeater-admin',
             HI_HAT_REPEATER_URL . 'css/hi-hat-repeater-admin.css',
             array(),
-            '1.0.0'
+            '1.0.1'
         );
         wp_enqueue_script(
             'hi-hat-repeater-admin',
             HI_HAT_REPEATER_URL . 'js/hi-hat-repeater-admin.js',
-            array('jquery', 'acf-input', 'media-editor', 'editor'),
-            '1.0.3',
+            array('jquery', 'jquery-ui-sortable', 'acf-input', 'media-editor', 'editor'),
+            '1.0.4',
             true
         );
     }

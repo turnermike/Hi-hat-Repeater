@@ -83,6 +83,7 @@ if (!class_exists('Hi_Hat_Repeater_Field_Group_Table')) :
             acf_setup_meta($value, 'hi_hat_repeater_group', true);
 ?>
             <div <?php acf_esc_attr_e($div); ?>>
+                <p><?php esc_html_e('Drag row numbers to reorder.', 'hi-hat-repeater'); ?></p>
                 <table class="acf-table">
                     <thead>
                         <tr>
@@ -148,7 +149,7 @@ if (!class_exists('Hi_Hat_Repeater_Field_Group_Table')) :
             <tr class="acf-row<?php if ($i === 'acfcloneindex') echo ' acf-clone'; ?>" data-id="<?php echo esc_attr($i); ?>">
                 <?php if ($show_order): ?>
                     <td class="acf-row-handle order" title="<?php esc_attr_e('Drag to reorder', 'hi-hat-repeater'); ?>">
-                        <?php if ($i !== 'acfcloneindex'): ?><?php echo esc_html((int) $i + 1); ?><?php endif; ?>
+                        <span><?php if ($i !== 'acfcloneindex'): ?><?php echo esc_html((int) $i + 1); ?><?php endif; ?></span>
                     </td>
                 <?php endif; ?>
 

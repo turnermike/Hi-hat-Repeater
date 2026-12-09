@@ -1,5 +1,25 @@
 /* Hi-Hat Repeater Admin Styles */
 
+.hi-hat-repeater-drag-handle {
+  cursor: move;
+  margin-bottom: 8px !important;
+}
+
+.hi-hat-repeater-drag-handle .dashicons {
+  vertical-align: middle;
+}
+
+.hi-hat-repeater-group .acf-row-handle.order {
+  cursor: move;
+}
+
+.hi-hat-repeater-sort-placeholder {
+  background: #f0f0f1;
+  border: 1px dashed #8c8f94;
+  min-height: 40px;
+  visibility: visible !important;
+}
+
 /* Only target hi-hat-repeater specific elements */
 .acf-hi-hat-repeater .wp-editor-wrap {
   display: flex;
